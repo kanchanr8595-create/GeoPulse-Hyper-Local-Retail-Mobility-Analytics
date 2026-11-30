@@ -1,0 +1,107 @@
+
+## 1. Overview
+
+The "hourly_football.sql" file is a dbt data model designed to analyse store visits on an hourly basis using GPS ping data.
+
+It combines GPS ping records with store location information to calculate the number of unique visitors for each store during every hour.
+
+2. Objective
+
+The main objectives of this model are:
+
+- Identify the number of unique visitors visiting each store.
+- Analyse store footfall at an hourly level.
+- Identify peak visiting hours.
+- Understand customer movement patterns around store locations.
+- Generate insights to support business and operational decisions.
+
+3. Source Tables
+
+This model uses two staging tables:
+
+1. "stg_gps_pings"
+
+- Contains GPS ping records from different devices.
+- Includes device IDs, timestamps and nearest store IDs.
+- Identifies whether a device is within 500 metres of a store.
+
+2. "stg_store_locations"
+
+- Contains store location information.
+- Includes store IDs and store names.
+- Helps identify the store associated with each GPS record.
+
+4. SQL Transformation Logic
+
+Step 1: Store Identification
+
+The query selects the nearest store ID and store name to identify the store associated with each GPS ping.
+
+Step 2: Date Extraction
+
+The "DATE(g.timestamp)" function extracts the date from the GPS timestamp to support daily analysis.
+
+Step 3: Hourly Aggregation
+
+The "TIMESTAMP_TRUNC(g.timestamp, HOUR)" function rounds down the timestamp to the beginning of the hour.
+
+This allows GPS records to be grouped into hourly intervals.
+
+Step 4: Unique Visitor Calculation
+
+"COUNT(DISTINCT g.device_id)" calculates the number of unique devices visiting each store during a particular hour.
+
+A device is counted only once within each store and hourly group.
+
+Step 5: Data Filtering
+
+The WHERE condition applies two filters:
+
+- "within_500m_of_nearest_store = TRUE": Includes GPS records within 500 metres of the nearest store.
+- "nearest_store_id IS NOT NULL": Excludes records without an identified nearest store.
+
+Step 6: Table Joining
+
+An INNER JOIN connects GPS ping data with store location data using the store ID.
+
+Step 7: Grouping
+
+The GROUP BY clause groups records using:
+
+- Store ID
+- Store name
+- Visit date
+- Visit hour
+
+This produces the hourly visitor count for each store.
+
+5. Output Columns
+
+Column| Description
+"store_id"| Unique identifier of the store
+"store_name"| Name of the store
+"visit_date"| Date of the store visit
+"visit_hour"| Hourly timestamp of the visit
+"unique_visitors"| Number of distinct devices detected near the store
+
+6. Business Use Cases
+
+The output can help businesses:
+
+- Identify peak store visiting hours.
+- Compare customer footfall across different stores.
+- Understand hourly customer traffic patterns.
+- Improve staff scheduling.
+- Support store performance analysis.
+- Make better operational decisions.
+
+7. Tools and Technologies
+
+- Google BigQuery: Executes SQL transformations and processes GPS data.
+- dbt: Builds and manages the data transformation model.
+- SQL: Performs joins, filtering, timestamp manipulation and aggregation.
+
+8. Conclusion
+
+The "hourly_football.sql" model transforms raw GPS ping data into an hourly store visitor summary. 
+By calculating unique visitors for each store and hour, it helps businesses understand customer footfall patterns and identify peak visiting periods.
