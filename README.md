@@ -1,145 +1,97 @@
 # GeoPulse – Hyper-Local Retail Mobility Analytics
 
-### Geospatial Analytics for Smarter Retail Location Decisions
+## Project Overview
+GeoPulse is a geospatial analytics project focused on analyzing anonymized synthetic GPS mobility data to understand customer movement patterns, retail store footfall, store proximity, and geographical traffic distribution.
 
-## 1. Project Overview
+The project aims to identify customer movement around retail stores and generate useful insights for retail location planning and business decisions.
 
-GeoPulse is a geospatial retail analytics project designed to analyse anonymized mobile GPS foot traffic and customer movement patterns to support smarter retail location decisions.
+## Project Objectives
+- Analyze synthetic GPS movement data.
+- Perform data cleaning and data quality checks.
+- Identify customer movement patterns.
+- Analyze store proximity within a 500-meter radius.
+- Calculate store-wise footfall and unique visitors.
+- Compare hourly, morning, and evening traffic patterns.
+- Visualize geographical and retail mobility insights.
 
-The project focuses on understanding how people move around retail locations, identifying store catchment areas, measuring visitor overlap between stores, and estimating potential store cannibalization risks.
+## Week 1 – Data Collection & Preparation
 
-Using geospatial technologies and data analytics, GeoPulse aims to help retail businesses identify promising store locations and make data-driven decisions.
+During Week 1, we focused on:
+- Synthetic GPS dataset preparation (500 GPS pings).
+- Store location dataset preparation.
+- Dataset exploration and structure analysis.
+- Missing value and duplicate detection.
+- Data cleaning and coordinate validation.
+- GitHub repository and folder organization.
 
-## 2. Problem Statement
+## Week 2 – Geospatial & Store Proximity Analysis
 
-Retail businesses often face challenges when selecting new store locations. Opening a new store too close to an existing one may result in overlapping customer traffic and potential revenue cannibalization.
+During Week 2, we focused on:
+- Store proximity analysis.
+- 500-meter catchment area identification.
+- GPS-to-store distance calculation using the Haversine formula.
+- Store-wise unique visitor analysis.
+- Hourly visitor activity analysis.
+- Morning vs Evening traffic comparison.
+- Exploration of Apache Sedona, PySpark, and spatial join concepts.
 
-Traditional location planning may not provide sufficient insights into actual movement patterns and customer overlap.
+## Python & Jupyter Notebook Implementation
 
-GeoPulse addresses this challenge by analysing synthetic and anonymized GPS mobility data, store locations, and commercial zoning areas to identify foot traffic patterns and potential location conflicts.
+We implemented Week 1 and Week 2 data analysis using Python in Jupyter Notebook.
 
-## 3. Project Objectives
+**Libraries Used:**
+- Pandas – Data processing and cleaning.
+- NumPy – Numerical operations.
+- Matplotlib – Data visualization.
+- Seaborn – Statistical charts.
 
-- Generate synthetic GPS mobility data for analysis.
-- Store and manage geospatial data using Snowflake.
-- Create 500-meter store catchment areas.
-- Perform spatial joins between GPS points and store catchment polygons.
-- Calculate hourly unique visitor metrics.
-- Identify DeviceID overlap across multiple retail stores.
-- Estimate potential store cannibalization risks.
-- Visualize customer movement and foot traffic patterns.
-- Develop an interactive geospatial dashboard.
-- Automate the analytical workflow.
+**Analysis and Visualizations:**
+- GPS Movement Distribution.
+- Missing Values Analysis.
+- Duplicate Records Analysis.
+- Hourly GPS Activity.
+- Daily GPS Movement Trends.
+- Store-wise Footfall.
+- Hourly Unique Visitors.
+- Morning vs Evening Traffic.
 
-## 4. Technology Stack
+## Team Contributions
 
-| Technology | Purpose |
+| Team Member | Responsibilities |
 |---|---|
-| Python | Synthetic GPS data generation |
-| Snowflake | Geospatial data storage |
-| PySpark | Large-scale data processing |
-| Apache Sedona | Geospatial operations and spatial joins |
-| dbt | Data transformation and testing |
-| SQL | Visitor overlap and cannibalization analysis |
-| Kepler.gl | Geospatial data visualization |
-| React | Interactive dashboard development |
-| H3 | Hexagonal spatial aggregation |
-| Apache Airflow | Workflow orchestration |
+| Kanchan | Project coordination, Python processing, GPS movement analysis, proximity analysis and GitHub organization |
+| Gouri | Dataset structure, Snowflake requirements, store metadata and data loading preparation |
+| Akshaya | Data quality checks, missing values, duplicates, validation and dbt staging requirements |
+| Alfiya | Store location research, Kepler.gl concepts, catchment visualization and traffic pattern analysis |
 
-## 5. Project Workflow
+## Technologies & Tools
+- Python
+- Jupyter Notebook
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- GitHub
+- Snowflake (preparation and requirements)
+- Apache Sedona & PySpark (geospatial workflow exploration)
+- dbt (staging concepts)
 
-The project follows an end-to-end geospatial analytics workflow:
+## Project Outcomes
 
-1. **GPS Data Generation:** Generate synthetic GPS pings containing DeviceID, latitude, longitude, and timestamp.
-2. **Data Storage:** Store raw GPS records and geospatial information in Snowflake.
-3. **Catchment Area Creation:** Create 500-meter catchment zones around selected retail stores.
-4. **Spatial Processing:** Use PySpark and Apache Sedona to perform spatial joins between GPS points and store polygons.
-5. **Data Transformation:** Use dbt to clean, transform, and calculate hourly unique visitor metrics.
-6. **Cannibalization Analysis:** Use SQL to identify overlapping DeviceIDs and estimate potential store cannibalization.
-7. **Dashboard Development:** Visualize foot traffic, movement patterns, and H3 hexagonal maps using Kepler.gl and React.
-8. **Pipeline Automation:** Use Apache Airflow to orchestrate the daily analytical workflow.
+By the end of Week 1 and Week 2, we established the foundation for GPS data preparation, data quality analysis, geographical distance calculations, store proximity analysis, and retail mobility visualization.
 
-## 6. Key Project Modules
+The analysis helps understand how customer movement and nearby traffic can support retail location planning and store performance evaluation.
 
-### Module 1 – Geospatial Data Engineering
-- Synthetic GPS data generation.
-- Snowflake geospatial tables.
-- GPS data loading and management.
+## Conclusion
 
-### Module 2 – Spatial Analysis
-- Store catchment area creation.
-- GPS point and polygon intersection.
-- Spatial joins using PySpark and Sedona.
+Week 1 and Week 2 established the initial data preparation and geospatial analysis workflow for GeoPulse. Through teamwork, GitHub collaboration, Python programming, and Jupyter Notebook visualizations, we developed a foundation for further retail mobility analytics.
 
-### Module 3 – Data Transformation
-- Data cleaning and standardization.
-- Hourly unique visitor aggregation.
-- dbt models and data quality tests.
+---
 
-### Module 4 – Cannibalization Analysis
-- DeviceID overlap analysis.
-- Multi-store visitor comparison.
-- Potential cannibalization risk estimation.
+**Project:** GeoPulse – Hyper-Local Retail Mobility Analytics
 
-### Module 5 – Interactive Dashboard
-- Kepler.gl mobility visualization.
-- H3 hexagonal foot traffic maps.
-- 24-hour timeline and movement patterns.
+**Domain:** Retail Strategy & Geospatial Analytics
 
-### Module 6 – Pipeline Orchestration
-- Apache Airflow DAG development.
-- Daily pipeline execution.
-- End-to-end integration.
+**Team Size:** 4 Members
 
-## 7. Repository Structure
-
-```text
-GeoPulse-Hyper-Local-Retail-Mobility-Analytics/
-│
-├── data/
-├── python/
-├── pyspark_sedona/
-├── snowflake/
-├── dbt/
-├── sql/
-├── airflow/
-├── dashboard/
-├── documentation/
-│
-└── README.md
-```
-
-## 8. Expected Deliverables
-
-- Synthetic GPS mobility dataset.
-- Snowflake geospatial database tables.
-- Store catchment area analysis.
-- Spatial join results.
-- Hourly unique visitor metrics.
-- DeviceID overlap and cannibalization analysis.
-- Interactive Kepler.gl dashboard.
-- H3-based foot traffic visualization.
-- Automated Airflow workflow.
-- Complete technical documentation.
-
-## 9. Project Duration
-
-**4 Weeks**
-
-The project is planned across four weeks, covering data generation, geospatial processing, data transformation, cannibalization analysis, dashboard development, and final pipeline integration.
-
-## 10. Data Privacy and Disclaimer
-
-This project uses synthetic and anonymized GPS mobility data for educational and analytical purposes. It does not use real customer GPS records or personally identifiable information.
-
-Cannibalization results represent potential visitor overlap and analytical risk estimates. Visitor overlap alone does not establish actual lost sales or revenue.
-
-## 11. Team Collaboration
-
-The project is developed collaboratively using GitHub.
-
-Each team member works on an individual development branch, and completed work is reviewed before integration into the main branch.
-
-**Project:** GeoPulse – Hyper-Local Retail Mobility Analytics  
-**Domain:** Retail Strategy & Geospatial Analytics  
-**Duration:** 4 Weeks
+**Project Duration Covered:** Week 1 – Week 2
