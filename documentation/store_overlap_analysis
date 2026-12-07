@@ -1,0 +1,17 @@
+
+# Store Overlap Analysis
+
+## Objective
+To identify overlapping customer movement patterns between nearby retail stores.
+
+## Analysis Steps
+1. Identify stores within the same 500m catchment area.
+2. Compare visitors using DeviceID.
+3. Identify customers visiting multiple stores.
+4. Calculate potential customer overlap.
+5. Prepare data for cannibalization analysis.
+
+## Expected Output
+- Store-wise visitor overlap
+- Shared DeviceID count
+- Potential store cannibalization
