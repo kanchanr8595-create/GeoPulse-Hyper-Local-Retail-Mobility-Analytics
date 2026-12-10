@@ -56,3 +56,39 @@ def analyze_store_performance():
 
 if __name__ == "__main__":
     analyze_store_performance()
+
+
+import pandas as pd
+
+# Load Day 13 output
+df = pd.read_csv("morning_evening_traffic.csv")
+
+# Store-wise traffic summary
+summary = df.pivot_table(
+    index="StoreID",
+    columns="Time_Period",
+    values="Unique_Visitors",
+    aggfunc="sum",
+    fill_value=0
+).reset_index()
+
+# Identify peak traffic period
+def peak_period(row):
+    if row.get("Morning", 0) > row.get("Evening", 0):
+        return "Morning"
+    elif row.get("Evening", 0) > row.get("Morning", 0):
+        return "Evening"
+    else:
+        return "Equal"
+
+summary["Peak_Traffic_Period"] = summary.apply(
+    peak_period, axis=1
+)
+
+print(summary)
+
+# Save output
+summary.to_csv(
+    "store_performance_summary.csv",
+    index=False
+)
