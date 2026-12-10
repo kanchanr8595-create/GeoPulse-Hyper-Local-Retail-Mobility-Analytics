@@ -1,13 +1,13 @@
 # Objectives of Data Quality Checking
 The main objectives are:
-## 1.Identify missing values or null values.
-## 2.Detect Duplicate records.
-## 3.Validate DeviceID and values.
-## 4.Check latitude and longitude ranges.
-## 5.Validate timestamp formats.
-## 6.Identify invalid pr unusual GPS records.
-## 6.Ensure store location is suitable for geospatial analysis.
-## 7.Prepare clean and reliable data for further processing.
+### 1.Identify missing values or null values.
+### 2.Detect Duplicate records.
+### 3.Validate DeviceID and values.
+### 4.Check latitude and longitude ranges.
+### 5.Validate timestamp formats.
+### 6.Identify invalid pr unusual GPS records.
+### 6.Ensure store location is suitable for geospatial analysis.
+### 7.Prepare clean and reliable data for further processing.
 
 ## Data Validation Rules:
 
