@@ -84,10 +84,12 @@ GeoPulse aims to support retail expansion and location-planning decisions throug
 # The analysis can help businesses:
 
 - Understand customer movement and foot traffic.
+- understand unique customers.
 - Identify geographical areas with potential retail demand.
 - Compare visitor patterns across different store locations.
 - Identify overlapping customer visits between stores.
 - Evaluate potential store-location cannibalization risks.
 - Make more informed decisions about future store expansion.
+  
 
 This project uses synthetic and anonymized GPS data for analytical and demonstration purposes. Final results and performance claims will be documented based on actual execution and validation evidence. 
